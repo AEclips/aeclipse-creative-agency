@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2efe9;
+  --paper-deep: #e8e3d9;
+  --ink: #0a0a0b;
+  --ink-muted: #3d3c39;
+  --cobalt: #1438ff;
+  --cobalt-dark: #0c26ba;
+  --vermilion: #d92e14;
+  --vermilion-dark: #b3220d;
+  --cinema: #0f1214;
+  --amber: #b87a00;
+  --rule: 2px solid #0a0a0b;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  caret-color: var(--cobalt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Tactile uncoated archival paper grain (non-interactive, pointer-events none) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Branded Browser Surfaces */
+::selection {
+  background-color: var(--cobalt);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-left: 2px solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display), Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-bangla {
+  font-family: var(--font-bangla-local), var(--font-sans), sans-serif;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden utility (accessible skip links & screen reader labels) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scroll Progress Registration Bar (Modern Web Guidance CSS Scroll-Driven Animation) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--cobalt);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 80;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-press-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-press-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Exposed Neo-Brutalist Press Buttons */
+.btn-cobalt {
+  background-color: var(--cobalt);
+  color: #ffffff;
+  border: 2px solid var(--cobalt);
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.btn-cobalt:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-cobalt:active {
+  transform: translate(1px, 1px);
+}
+
+.btn-vermilion {
+  background-color: var(--vermilion);
+  color: #ffffff;
+  border: 2px solid var(--vermilion);
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.btn-vermilion:hover {
+  background-color: var(--ink);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-ink {
+  background-color: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btn-ink:hover {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Native Modal <dialog> — Modern Web Guidance Compliant */
+dialog.press-dialog {
+  margin: auto;
+  padding: 0;
+  max-width: min(1160px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 #0a0a0b;
+  overflow: auto;
+}
+
+dialog.press-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.press-dialog::backdrop {
+  background: rgba(10, 10, 11, 0.84);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.press-dialog {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
+  dialog.press-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    dialog.press-dialog[open] {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* Live Pulse Indicator (respects reduced motion) */
+.live-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--vermilion);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulse-rec {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .live-dot {
+    animation: pulse-rec 2.2s ease-in-out infinite;
+  }
+}
+
+/* Form validation only after user interaction (Modern Web Guidance) */
+.press-input:user-invalid {
+  border-color: var(--vermilion);
+  background-color: #fff5f3;
+}
+
+/* Below-the-fold performance containment */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

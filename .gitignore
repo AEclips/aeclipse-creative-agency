@@ -1,0 +1,27 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build
+node_modules/
+.next/
+out/
+.tmp-api-backup/
+tsconfig.tsbuildinfo
+9885e1020f38cd3f6c18df82813e7699.jpg
+__pycache__/
+*.pyc
+
+# Local SQLite database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Large raw production / non-web assets (keep public/ web media tracked)
+/*.mp4
+production/
+assets/
+Klassy_Missy_Flow_Assets/
+Startup Pitch Reel - Team Pathfinder/
+.impeccable/
