@@ -90,18 +90,18 @@ export default function PortfolioShell({
       {/* TOP ARCHITECTURAL HEADER BAR (Exact Comp 2 Anatomy) */}
       <header className="sticky top-0 z-50 bg-[#F2EFE9] border-b-2 border-[#0A0A0B]">
         <div className="h-[74px] px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left Official Locked AEclipse Studio Logo Plate */}
+          {/* Left Official Locked AEclipse Studio Wordmark (Native Transparent Dark-Ink on Archival Paper) */}
           <a
             href="#top"
-            className="flex items-center shrink-0 group bg-[#141416] border-2 border-[#0A0A0B] px-3 sm:px-3.5 py-1.5 hover:border-[#1438FF] transition-colors"
+            className="flex items-center shrink-0 group py-1 transition-opacity hover:opacity-80"
             aria-label="AEclipse Creative Agency — Back to top"
           >
             <img
-              src={`${BASE_PATH}/brand/aeclipse-logo-lockup-white.png`}
+              src={`${BASE_PATH}/brand/aeclipse-logo-lockup-dark.png`}
               alt="AEclipse Creative Agency"
-              width={136}
+              width={148}
               height={48}
-              className="h-8 sm:h-10 w-auto object-contain select-none"
+              className="h-9 sm:h-11 w-auto object-contain select-none"
             />
           </a>
 
