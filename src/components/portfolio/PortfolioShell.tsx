@@ -19,6 +19,8 @@ interface PortfolioShellProps {
   initialTracker: TrackerSnapshot;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const NAV_ITEMS = [
   { href: "#commercials", label: "COMMERCIALS" },
   { href: "#tracker", label: "LIVE TRACKER" },
@@ -95,7 +97,7 @@ export default function PortfolioShell({
             aria-label="AEclipse Creative Agency — Back to top"
           >
             <img
-              src="/brand/aeclipse-logo-lockup-white.png"
+              src={`${BASE_PATH}/brand/aeclipse-logo-lockup-white.png`}
               alt="AEclipse Creative Agency"
               width={136}
               height={48}
@@ -220,7 +222,7 @@ export default function PortfolioShell({
         <div className="px-4 py-8 lg:px-8 lg:py-10 border-b-2 border-[#F2EFE9]/20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <img
-              src="/brand/aeclipse-logo-lockup-white.png"
+              src={`${BASE_PATH}/brand/aeclipse-logo-lockup-white.png`}
               alt="AEclipse Creative Agency"
               width={240}
               height={84}

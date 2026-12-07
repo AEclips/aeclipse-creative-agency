@@ -41,14 +41,17 @@ const hindSiliguriLocal = localFont({
   display: "swap",
 });
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aeclips.github.io"),
   title: "AEclipse Creative Agency — AI Cinema & 3D Commercial Studio | Dhaka",
   description:
     "Story-first 3D & AI commercials delivered in 24–48 hours. Proven by 86,645+ organic views across 77 published videos at BDT 0 ad spend.",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: `${BASE_PATH}/icon.png`,
+    shortcut: `${BASE_PATH}/icon.png`,
+    apple: `${BASE_PATH}/icon.png`,
   },
   openGraph: {
     title: "AEclipse Creative Agency — AI Cinema Studio",
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brand/aeclipse-logo-dark.png",
+        url: `${BASE_PATH}/brand/aeclipse-logo-dark.png`,
         width: 2048,
         height: 2048,
         alt: "AEclipse Creative Agency Official Logo",
