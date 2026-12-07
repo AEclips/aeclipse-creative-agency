@@ -88,26 +88,19 @@ export default function PortfolioShell({
       {/* TOP ARCHITECTURAL HEADER BAR (Exact Comp 2 Anatomy) */}
       <header className="sticky top-0 z-50 bg-[#F2EFE9] border-b-2 border-[#0A0A0B]">
         <div className="h-[74px] px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left Crescent-Eclipse Mark + Bold Wide AECLIPSE Wordmark */}
+          {/* Left Official Locked AEclipse Studio Logo Plate */}
           <a
             href="#top"
-            className="flex items-center gap-2 sm:gap-3 shrink-0 group"
+            className="flex items-center shrink-0 group bg-[#141416] border-2 border-[#0A0A0B] px-3 sm:px-3.5 py-1.5 hover:border-[#1438FF] transition-colors"
             aria-label="AEclipse Creative Agency — Back to top"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 40 40"
-              className="w-8 h-8 sm:w-10 sm:h-10 shrink-0"
-            >
-              <circle cx="20" cy="20" r="19" fill="#0A0A0B" />
-              <path
-                d="M23.5 8.5A12 12 0 1 0 23.5 31.5A9.4 9.4 0 1 1 23.5 8.5Z"
-                fill="#F2EFE9"
-              />
-            </svg>
-            <span className="font-sans font-extrabold text-[16px] sm:text-[22px] tracking-[0.08em] sm:tracking-[0.11em] uppercase text-[#0A0A0B] group-hover:text-[#1438FF] transition-colors">
-              AECLIPSE
-            </span>
+            <img
+              src="/brand/aeclipse-logo-lockup-white.png"
+              alt="AEclipse Creative Agency"
+              width={136}
+              height={48}
+              className="h-8 sm:h-10 w-auto object-contain select-none"
+            />
           </a>
 
           {/* Center Stark Monospace Navigation */}
@@ -226,10 +219,17 @@ export default function PortfolioShell({
       <footer className="bg-[#0A0A0B] text-[#F2EFE9]">
         <div className="px-4 py-8 lg:px-8 lg:py-10 border-b-2 border-[#F2EFE9]/20 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
+            <img
+              src="/brand/aeclipse-logo-lockup-white.png"
+              alt="AEclipse Creative Agency"
+              width={240}
+              height={84}
+              className="h-14 sm:h-18 w-auto object-contain mb-4 select-none"
+            />
             <p className="font-mono-tech text-[11px] font-bold text-[#7FA0FF] uppercase tracking-[0.08em]">
               WHERE BUSINESS STRATEGY MEETS AI EXECUTION · DHAKA, BANGLADESH
             </p>
-            <p className="mt-2 font-display text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.84] tracking-[0.03em] text-[#F2EFE9]">
+            <p className="mt-2 font-display text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.84] tracking-[0.03em] text-[#F2EFE9]">
               AECLIPSE CREATIVE AGENCY
             </p>
           </div>

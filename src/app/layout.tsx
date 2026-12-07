@@ -45,11 +45,24 @@ export const metadata: Metadata = {
   title: "AEclipse Creative Agency — AI Cinema & 3D Commercial Studio | Dhaka",
   description:
     "Story-first 3D & AI commercials delivered in 24–48 hours. Proven by 86,645+ organic views across 77 published videos at BDT 0 ad spend.",
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     title: "AEclipse Creative Agency — AI Cinema Studio",
     description:
       "Smart Business Strategy + AI Video Creation. Watch real commercials and verify live cross-platform traction.",
     type: "website",
+    images: [
+      {
+        url: "/brand/aeclipse-logo-dark.png",
+        width: 2048,
+        height: 2048,
+        alt: "AEclipse Creative Agency Official Logo",
+      },
+    ],
   },
 };
 

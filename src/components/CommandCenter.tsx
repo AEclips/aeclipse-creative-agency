@@ -343,9 +343,13 @@ export default function CommandCenter() {
       <header className="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-zinc-950 font-black text-sm shadow-lg shadow-orange-500/20">
-              AE
-            </div>
+            <img
+              src="/brand/aeclipse-logo-dark.png"
+              alt="AEclipse Creative Agency"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg border border-zinc-700/80 object-cover shadow-lg shadow-red-500/10"
+            />
             <div>
               <h1 className="text-base sm:text-lg font-semibold tracking-tight text-zinc-50">
                 AEclipse Creative Agency
